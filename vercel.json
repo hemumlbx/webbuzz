@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "sh scripts/vercel-build.sh",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "webbuzz.ca" }],
+      "destination": "https://www.webbuzz.ca/:path*",
+      "permanent": true
+    }
+  ]
+}
