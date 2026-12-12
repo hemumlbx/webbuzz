@@ -52,6 +52,7 @@ export default function AboutPage() {
               </dl>
               <p className="relative mt-10 border-t border-white/10 pt-6 text-xl font-semibold leading-snug">
                 &ldquo;Your website should bring you money, not cost you money.&rdquo;
+                <span className="mt-3 block text-base font-medium not-italic text-ink-300">&mdash; Hemanth Dondolu</span>
               </p>
             </div>
           </div>
