@@ -25,7 +25,7 @@ export default function AboutPage() {
           <div className="space-y-5 text-lg leading-relaxed text-ink-600">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink-950">Our story</h2>
             <p>
-              We started out building websites for businesses in Kitchener-Waterloo and across Ontario at a time when a company website could cost thousands of dollars. WebBuzz changed that with our own SiteBuilder content management system, bundling a domain name, hosting, email and an easy editor so any business owner could manage their own site. Our motto was simple: <em>&ldquo;if you can send an email, you can manage your WebBuzz website.&rdquo;</em>
+              We started out building websites for businesses in Kitchener-Waterloo and across Ontario at a time when a company website could cost thousands of dollars. WebBuzz changed that with our own SiteBuilder content management system, bundling a domain name, hosting, email and an easy editor so any business owner could manage their own site. As our founder Hemanth Dondolu put it when he began building the CMS in 2003: <em>&ldquo;if you can send an email, you can manage your website.&rdquo;</em>
             </p>
             <p>
               Since then we have designed and built more than 1,400 websites, online stores and web applications for restaurants, clinics, schools, retailers, manufacturers and startups across North America, alongside search engine optimisation, hosting and support.
@@ -54,6 +54,45 @@ export default function AboutPage() {
                 &ldquo;Your website should bring you money, not cost you money.&rdquo;
                 <span className="mt-3 block text-base font-medium not-italic text-ink-300">&mdash; Hemanth Dondolu</span>
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="border-t border-ink-100 py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-500">Meet the founder</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink-950">Hemanth Dondolu</h2>
+            <dl className="mt-6 grid grid-cols-2 gap-6">
+              {[
+                { v: "1996", l: "Building websites since" },
+                { v: "2003", l: "Started SiteBuilder CMS" },
+                { v: "MCA", l: "Master of Computer Applications" },
+                { v: "BCom", l: "Commerce background" },
+              ].map((s) => (
+                <div key={s.l}>
+                  <dd className="font-display text-3xl font-extrabold text-brand-500">{s.v}</dd>
+                  <dt className="mt-1 text-sm text-ink-500">{s.l}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-ink-600">
+            <p>
+              Hemanth has been building websites since 1996, back when most businesses were still deciding whether they needed one. With a Master of Computer Applications and a commerce degree, he has always looked at a website the way an owner does: as something that has to earn its keep.
+            </p>
+            <p>
+              In 2003 he started building WebBuzz&apos;s own content management system so that business owners could update their sites without calling a developer. Two ideas have guided his work ever since:
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                "If you can send an email, you can manage your website.",
+                "Your website should bring you money, not cost you money.",
+              ].map((q) => (
+                <blockquote key={q} className="rounded-2xl border-l-4 border-brand-500 bg-ink-50 p-5 font-semibold leading-snug text-ink-950">
+                  &ldquo;{q}&rdquo;
+                </blockquote>
+              ))}
             </div>
           </div>
         </div>
