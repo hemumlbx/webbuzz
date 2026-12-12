@@ -1,7 +1,7 @@
 export const SITE = {
   name: "WebBuzz",
   legalName: "WebBuzz Inc.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.webbuzz.ca").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://webbuzz.ca").replace(/\/$/, ""),
   founded: 2003,
   websitesBuilt: "1,400+",
   // Contact is form-only on the site (no public phone, email or street address).

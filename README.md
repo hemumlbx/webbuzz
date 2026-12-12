@@ -28,9 +28,9 @@ Vercel environment variables (production):
 | --- | --- |
 | `NEXT_PUBLIC_CONVEX_URL` | Convex production URL |
 | `CONVEX_DEPLOY_KEY` | Convex production deploy key |
-| `NEXT_PUBLIC_SITE_URL` | `https://www.webbuzz.ca` |
+| `NEXT_PUBLIC_SITE_URL` | `https://webbuzz.ca` |
 
-`webbuzz.ca` redirects to `https://www.webbuzz.ca` (see `vercel.json`).
+`webbuzz.ca` is the canonical domain; `www.webbuzz.ca` redirects to it (Vercel domain settings). In Cloudflare, the `www` record must be DNS-only (grey cloud) or SSL mode "Full", otherwise Cloudflare's Flexible SSL causes a redirect loop.
 
 ## Content & SEO
 
