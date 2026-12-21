@@ -34,6 +34,7 @@ export function Footer() {
             <li><Link href="/about" className="hover:text-white">About</Link></li>
             <li><Link href="/work" className="hover:text-white">Our work</Link></li>
             <li><Link href="/process" className="hover:text-white">Process</Link></li>
+            <li><Link href="/insights" className="hover:text-white">Insights</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
           </ul>
         </div>
