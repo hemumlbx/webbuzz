@@ -90,7 +90,8 @@ export default function AboutPage() {
                 "Your website should bring you money, not cost you money.",
               ].map((q) => (
                 <blockquote key={q} className="rounded-2xl border-l-4 border-brand-500 bg-ink-50 p-5 font-semibold leading-snug text-ink-950">
-                  &ldquo;{q}&rdquo;
+                  <p>&ldquo;{q}&rdquo;</p>
+                  <footer className="mt-3 text-sm font-medium text-ink-500">&mdash; Hemanth Dondolu</footer>
                 </blockquote>
               ))}
             </div>
