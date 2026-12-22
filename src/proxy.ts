@@ -36,12 +36,12 @@ const EXACT: Record<string, string> = {
   "/pages/service-agreement.htm": "/terms",
   "/pages/frequest-ask-questions.htm": "/#faq",
   "/pages/webbuzz-careers.htm": "/about",
-  "/pages/webbuzz-blog.htm": "/",
+  "/pages/webbuzz-blog.htm": "/insights",
 };
 
 const PREFIX: [RegExp, string][] = [
   [/^\/news(\/|$)/, "/services/seo"],
-  [/^\/(pages|basket|events|client|concepts|construction|admin|docs)(\/|$)/, "/"],
+  [/^\/(pages|basket|events|client|concepts|construction|docs)(\/|$)/, "/"],
   [/\.(asp|aspx|htm|html)$/, "/"],
 ];
 

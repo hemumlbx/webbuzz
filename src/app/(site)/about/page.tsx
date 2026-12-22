@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+const TEAM = [
+  { name: "Steve Wilding", role: "Co-founder" },
+  { name: "Mark Berger", role: "SEO and content writer" },
+  { name: "Joe Groh", role: "Sales" },
+  { name: "Sandra Moura", role: "Content writer and social media marketing" },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -90,10 +97,33 @@ export default function AboutPage() {
                 "Your website should bring you money, not cost you money.",
               ].map((q) => (
                 <blockquote key={q} className="rounded-2xl border-l-4 border-brand-500 bg-ink-50 p-5 font-semibold leading-snug text-ink-950">
-                  &ldquo;{q}&rdquo;
+                  <p>&ldquo;{q}&rdquo;</p>
+                  <footer className="mt-3 text-sm font-medium text-ink-500">&mdash; Hemanth Dondolu</footer>
                 </blockquote>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+      <section className="border-t border-ink-100 py-20">
+        <div className="container-x">
+          <SectionHeading eyebrow="Our team" title="The people behind WebBuzz." />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {TEAM.map((p) => (
+              <div key={p.name} className="rounded-2xl border border-ink-100 bg-white p-7">
+                <div
+                  aria-hidden="true"
+                  className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 font-display text-lg font-bold text-white"
+                >
+                  {p.name
+                    .split(" ")
+                    .map((w) => w[0])
+                    .join("")}
+                </div>
+                <h3 className="mt-5 font-display text-xl font-bold text-ink-950">{p.name}</h3>
+                <p className="mt-1 text-ink-600">{p.role}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

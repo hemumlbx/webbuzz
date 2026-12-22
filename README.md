@@ -5,7 +5,7 @@ Company website for **WebBuzz Inc.**: web apps, websites, AI automation and SEO 
 ## Stack
 
 - **Next.js 16** (App Router, static pages) + **React 19** + **Tailwind CSS 4**
-- **Convex**: stores project enquiries from the contact form (`convex/leads.ts`)
+- **Convex**: stores contact form enquiries (`convex/leads.ts`), Insights articles (`convex/insights.ts`) and the admin login (Convex Auth, `convex/auth.ts`)
 - **Vercel**: hosting; pushes to `main` deploy to production
 - **GitHub**: `hemumlbx/webbuzz`
 
@@ -39,7 +39,25 @@ Vercel environment variables (production):
 - `sitemap.xml`, `robots.txt`, the web manifest and the Open Graph image are generated from `src/app`.
 - Old URLs from the classic ASP site and the 2026 static site redirect permanently via `src/proxy.ts`.
 
-## Enquiries
+## Admin panel (`/admin`)
 
-Contact form submissions are saved to the `leads` table in Convex.
-View them in the Convex dashboard (production deployment → Data → `leads`).
+Sign in at `webbuzz.ca/admin` to:
+
+- **Enquiries**: read contact form submissions, mark them new / contacted / won / closed, add private notes, reply by email or delete.
+- **Insights**: create, edit, publish, unpublish and delete articles (Markdown editor with preview).
+- **Account**: change the admin password.
+
+There is exactly one admin account. To create it on a deployment:
+
+1. In the Convex dashboard (Settings → Environment Variables) set `ADMIN_SIGNUP_OPEN` to `true`.
+2. Open `/admin`; it shows "Create the admin account". Choose a username and a strong password.
+3. Delete `ADMIN_SIGNUP_OPEN` again. Sign-up stays closed even if you forget, because only one account can ever exist.
+
+## Insights (`/insights`)
+
+Practical guides on AI and web apps, stored in the `insights` table and managed in `/admin`.
+Pages are cached and refreshed every 5 minutes, so edits appear on the live site shortly after saving.
+
+About 55 starter articles ship in `convex/insightsSeed/`. After deploying, open **Admin → Insights**
+and click **Import starter articles** once. Import never overwrites articles that already exist,
+so edits made in the admin are safe.

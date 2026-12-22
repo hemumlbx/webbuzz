@@ -1,5 +1,8 @@
-import { mutation } from "./_generated/server";
+import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
+import { mutation, query } from "./_generated/server";
+import { requireAdmin } from "./lib/admin";
+import { leadStatus } from "./schema";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -54,5 +57,46 @@ export const submit = mutation({
       status: "new",
     });
     return { ok: true };
+  },
+});
+
+/** Enquiries for /admin, newest first, optionally only one status. */
+export const list = query({
+  args: { status: v.optional(leadStatus), paginationOpts: paginationOptsValidator },
+  handler: async (ctx, { status, paginationOpts }) => {
+    await requireAdmin(ctx);
+    const q = status
+      ? ctx.db.query("leads").withIndex("by_status", (i) => i.eq("status", status))
+      : ctx.db.query("leads");
+    return await q.order("desc").paginate(paginationOpts);
+  },
+});
+
+/** Number of enquiries still marked new (for the admin badge). */
+export const newCount = query({
+  args: {},
+  handler: async (ctx) => {
+    await requireAdmin(ctx);
+    const rows = await ctx.db.query("leads").withIndex("by_status", (i) => i.eq("status", "new")).take(100);
+    return rows.length;
+  },
+});
+
+export const update = mutation({
+  args: { id: v.id("leads"), status: v.optional(leadStatus), notes: v.optional(v.string()) },
+  handler: async (ctx, { id, status, notes }) => {
+    await requireAdmin(ctx);
+    const patch: { status?: typeof status; notes?: string } = {};
+    if (status) patch.status = status;
+    if (notes !== undefined) patch.notes = notes.slice(0, 5000);
+    await ctx.db.patch("leads", id, patch);
+  },
+});
+
+export const remove = mutation({
+  args: { id: v.id("leads") },
+  handler: async (ctx, { id }) => {
+    await requireAdmin(ctx);
+    await ctx.db.delete("leads", id);
   },
 });
