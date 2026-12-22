@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { INDUSTRIES } from "@/lib/industries";
 import { NAV } from "@/lib/site";
 import { Icon } from "./Icon";
 
@@ -27,9 +28,20 @@ export function MobileMenu() {
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="absolute inset-x-0 top-full border-b border-ink-100 bg-white px-5 pb-6 pt-2 shadow-xl">
           {[...NAV, { href: "/contact", label: "Contact" }].map((item) => (
-            <Link key={item.href} href={item.href} className="block border-b border-ink-50 py-3.5 text-lg font-medium text-ink-800">
-              {item.label}
-            </Link>
+            <div key={item.href}>
+              <Link href={item.href} onClick={() => setOpen(false)} className="block border-b border-ink-50 py-3.5 text-lg font-medium text-ink-800">
+                {item.label}
+              </Link>
+              {item.href === "/work" && (
+                <ul className="grid grid-cols-2 gap-x-4 border-b border-ink-50 py-2">
+                  {INDUSTRIES.map((i) => (
+                    <li key={i.slug}>
+                      <Link href={`/work/${i.slug}`} onClick={() => setOpen(false)} className="block py-1.5 text-sm text-ink-600">{i.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
           <Link href="/contact" className="mt-4 block rounded-full bg-brand-500 py-3 text-center font-semibold text-white">
             Start a project

@@ -32,7 +32,7 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link href="/about" className="hover:text-white">About</Link></li>
-            <li><Link href="/work" className="hover:text-white">Our work</Link></li>
+            <li><Link href="/work" className="hover:text-white">Projects</Link></li>
             <li><Link href="/process" className="hover:text-white">Process</Link></li>
             <li><Link href="/insights" className="hover:text-white">Insights</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
