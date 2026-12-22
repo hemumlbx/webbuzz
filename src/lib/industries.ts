@@ -137,7 +137,7 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: "healthcare",
     name: "Healthcare & Clinics",
-    short: "Patient-friendly clinic sites, booking requests, intake forms and private portals.",
+    short: "Dental networks, clinic micro-sites, practitioner CMS, booking requests and intake forms.",
     icon: "health",
     tint: "from-ink-600 to-ink-800",
     seoTitle: "Healthcare & Clinic Websites, Portals and Apps",
@@ -154,12 +154,12 @@ export const INDUSTRIES: Industry[] = [
       "Privacy obligations for personal health information",
     ],
     builds: [
-      { title: "Clinic websites", body: "Accessible, fast websites with service pages, practitioner profiles and strong local search visibility." },
+      { title: "Clinic networks and micro-sites", body: "One system powering many clinic locations or focused treatment sites, each with its own pages and local search visibility, all managed centrally." },
+      { title: "Practitioner CMS", body: "Content management built around how clinics work, so practitioners update services, conditions treated and team profiles themselves." },
       { title: "Appointment requests", body: "Online booking requests or real-time booking connected to your schedule, with reminders to reduce no-shows." },
       { title: "Digital intake forms", body: "Secure forms patients complete before their visit, delivered to the clinic without re-typing." },
       { title: "Patient portals", body: "Private areas for documents, instructions and messages, with access limited to the right people." },
       { title: "Front-desk AI", body: "Answers routine questions about hours, location, services and insurance, and never gives medical advice." },
-      { title: "Staff knowledge tools", body: "Internal search across procedures and policies so new staff get answers quickly." },
     ],
     features: ["AODA-minded accessibility", "Online appointment requests", "Secure intake forms", "Reminders by SMS & email", "Role-based access", "Canadian data hosting options", "Audit logs", "Local SEO"],
     services: ["website-design", "web-app-development", "ai-automation"],

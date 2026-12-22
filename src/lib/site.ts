@@ -250,14 +250,14 @@ export const WORK: WorkItem[] = [
   { name: "Property Management System", industry: "real-estate-property-management", category: "SaaS · Operations", body: "Tenant workflows, maintenance requests, communication and an operations dashboard for a growing property manager." },
   { name: "AI Lead Qualification Engine", category: "AI automation", body: "Automated triage and instant replies for inbound enquiries, routing hot leads to the sales team in seconds." },
   { name: "Invoicing & Bookkeeping Platform", industry: "fintech", category: "Web app · Finance", body: "Multi-company invoicing, expenses, reporting and exports, replacing a tangle of spreadsheets." },
-  { name: "Kitchener Driving School", category: "Website · Local SEO", body: "Course booking, instructor schedules and local search visibility across Kitchener and Waterloo." },
-  { name: "Dentist in Kitchener", industry: "healthcare", category: "Website · Healthcare", body: "Patient-friendly clinic website with appointment requests and strong local rankings." },
+  { name: "Dental Clinic Network", industry: "healthcare", category: "Web platform · Healthcare", body: "One platform powering a network of dental clinics: shared branding and content, location pages for each clinic, appointment requests routed to the right office and local search visibility for every location." },
+  { name: "Foot Care Clinic CMS", industry: "healthcare", category: "CMS · Healthcare", body: "A content management system built for foot doctors and chiropody clinics, so practitioners can update services, conditions treated, team profiles and clinic details without a developer." },
+  { name: "Dental Micro-Sites", industry: "healthcare", category: "Multi-site · Healthcare", body: "A family of fast, focused micro-sites for dental practices and individual treatments, each built to rank locally and turn visitors into appointment requests, managed from one system." },
   { name: "Kitchener Indian Restaurant", category: "Website · Hospitality", body: "Menu, online ordering links and reservations for a popular local restaurant." },
   { name: "Choice Wheels", industry: "ecommerce-b2b", category: "E-commerce", body: "Online catalogue for wheels and rims with a companion buying guide that ranks for product searches." },
   { name: "Hampton Bay Ceiling Fans", industry: "ecommerce-b2b", category: "E-commerce · Content", body: "Product catalogue and buying guides built to capture high-intent search traffic." },
   { name: "VisionTek", category: "Corporate website", body: "Clean corporate site and product pages for a technology company." },
   { name: "Kitchener Printing", category: "Website · Lead generation", body: "Quote requests and service pages for a commercial print shop." },
-  { name: "Waterloo Driving School", category: "Website · Local SEO", body: "Course information and online registration for Waterloo learners." },
 ];
 
 export const VALUES = [
