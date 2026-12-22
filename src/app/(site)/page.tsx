@@ -185,7 +185,7 @@ export default function Home() {
         <div className="container-x">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeading eyebrow="Selected work" title="Trusted by businesses big and small." intro="A few of the 1,400+ websites and apps we have built." />
-            <Button href="/work" variant="secondary" className="shrink-0">View all work</Button>
+            <Button href="/work" variant="secondary" className="shrink-0">View all projects</Button>
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
             {WORK.slice(0, 3).map((w, i) => (

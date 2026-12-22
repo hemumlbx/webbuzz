@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { INDUSTRIES } from "@/lib/industries";
 import { getInsights } from "@/lib/insights";
 import { SERVICES, SITE } from "@/lib/site";
 
@@ -19,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((p) => ({ url: `${SITE.url}${p.path}`, changeFrequency: "monthly" as const, priority: p.priority })),
     ...SERVICES.map((s) => ({ url: `${SITE.url}/services/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.9 })),
+    ...INDUSTRIES.map((i) => ({ url: `${SITE.url}/work/${i.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...(await getInsights()).map((i) => ({
       url: `${SITE.url}/insights/${i.slug}`,
       lastModified: new Date(i.updatedAt),

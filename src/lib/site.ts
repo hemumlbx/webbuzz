@@ -18,7 +18,7 @@ export const YEARS = new Date().getFullYear() - SITE.founded;
 
 export const NAV = [
   { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
+  { href: "/work", label: "Projects" },
   { href: "/process", label: "Process" },
   { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
@@ -39,7 +39,7 @@ export type Service = {
   faqs: { q: string; a: string }[];
 };
 
-export type IconName = "app" | "browser" | "cart" | "search" | "spark" | "shield" | "rocket" | "chat";
+export type IconName = "app" | "browser" | "cart" | "search" | "spark" | "shield" | "rocket" | "chat" | "building" | "tools" | "health" | "home" | "chart" | "phone";
 
 export const SERVICES: Service[] = [
   {
@@ -243,19 +243,22 @@ export const PROCESS = [
   { step: "05", title: "Grow", body: "Ongoing improvements, SEO and support, measured against the goals we set together." },
 ];
 
-export const WORK = [
+export type WorkItem = { name: string; category: string; body: string; url?: string; industry?: string };
+
+export const WORK: WorkItem[] = [
   { name: "HotScopes", category: "Web app · Content platform", url: "https://hotscopes.com", body: "A long-running astrology and numerology site rebuilt on Next.js and Convex: thousands of SEO pages, user accounts, personalised reports and Stripe payments, with every legacy URL preserved." },
-  { name: "Property Management System", category: "SaaS · Operations", body: "Tenant workflows, maintenance requests, communication and an operations dashboard for a growing property manager." },
+  { name: "Property Management System", industry: "real-estate-property-management", category: "SaaS · Operations", body: "Tenant workflows, maintenance requests, communication and an operations dashboard for a growing property manager." },
   { name: "AI Lead Qualification Engine", category: "AI automation", body: "Automated triage and instant replies for inbound enquiries, routing hot leads to the sales team in seconds." },
-  { name: "Invoicing & Bookkeeping Platform", category: "Web app · Finance", body: "Multi-company invoicing, expenses, reporting and exports, replacing a tangle of spreadsheets." },
-  { name: "Kitchener Driving School", category: "Website · Local SEO", body: "Course booking, instructor schedules and local search visibility across Kitchener and Waterloo." },
-  { name: "Dentist in Kitchener", category: "Website · Healthcare", body: "Patient-friendly clinic website with appointment requests and strong local rankings." },
+  { name: "Invoicing & Bookkeeping Platform", industry: "fintech", category: "Web app · Finance", body: "Multi-company invoicing, expenses, reporting and exports, replacing a tangle of spreadsheets." },
+  { name: "Dental Clinic Network", industry: "healthcare", category: "Web platform · Healthcare", body: "One platform powering a network of dental clinics: shared branding and content, location pages for each clinic, appointment requests routed to the right office and local search visibility for every location." },
+  { name: "Foot Care Clinic CMS", industry: "healthcare", category: "CMS · Healthcare", body: "A content management system built for foot doctors and chiropody clinics, so practitioners can update services, conditions treated, team profiles and clinic details without a developer." },
+  { name: "Dental Micro-Sites", industry: "healthcare", category: "Multi-site · Healthcare", body: "A family of fast, focused micro-sites for dental practices and individual treatments, each built to rank locally and turn visitors into appointment requests, managed from one system." },
+  { name: "Domain Registration Platform", category: "Web platform · Domains & hosting", body: "A domain registration website where customers search for available names, register and renew domains, and manage their domains and billing from their own account." },
   { name: "Kitchener Indian Restaurant", category: "Website · Hospitality", body: "Menu, online ordering links and reservations for a popular local restaurant." },
-  { name: "Choice Wheels", category: "E-commerce", body: "Online catalogue for wheels and rims with a companion buying guide that ranks for product searches." },
-  { name: "Hampton Bay Ceiling Fans", category: "E-commerce · Content", body: "Product catalogue and buying guides built to capture high-intent search traffic." },
+  { name: "Choice Wheels", industry: "ecommerce-b2b", category: "E-commerce", body: "Online catalogue for wheels and rims with a companion buying guide that ranks for product searches." },
+  { name: "Hampton Bay Ceiling Fans", industry: "ecommerce-b2b", category: "E-commerce · Content", body: "Product catalogue and buying guides built to capture high-intent search traffic." },
   { name: "VisionTek", category: "Corporate website", body: "Clean corporate site and product pages for a technology company." },
   { name: "Kitchener Printing", category: "Website · Lead generation", body: "Quote requests and service pages for a commercial print shop." },
-  { name: "Waterloo Driving School", category: "Website · Local SEO", body: "Course information and online registration for Waterloo learners." },
 ];
 
 export const VALUES = [
