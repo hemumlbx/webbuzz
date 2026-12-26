@@ -58,6 +58,9 @@ There is exactly one admin account. To create it on a deployment:
 Practical guides on AI and web apps, stored in the `insights` table and managed in `/admin`.
 Pages are cached and refreshed every 5 minutes, so edits appear on the live site shortly after saving.
 
-About 55 starter articles ship in `convex/insightsSeed/`. After deploying, open **Admin → Insights**
-and click **Import starter articles** once. Import never overwrites articles that already exist,
-so edits made in the admin are safe.
+About 65 starter articles ship in `convex/insightsSeed/` (AI for small business, Web apps, Future of tech).
+After deploying, open **Admin → Insights** and click **Import starter articles**; run it again whenever new
+starter articles are added. Import never overwrites articles that already exist, so edits made in the admin are safe.
+
+If Convex is unreachable (not configured, paused or over its plan limits), `/insights` serves the bundled
+starter articles instead of an empty page, so the section stays up. Admin edits reappear once Convex is back.

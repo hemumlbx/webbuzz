@@ -10,9 +10,9 @@ import { SITE } from "@/lib/site";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Insights: Practical Guides to AI and Web Apps for Business",
+  title: "Insights: Practical Guides to AI, Web Apps and the Future of Tech",
   description:
-    "Plain-English guides for Canadian business owners on AI chatbots, AI automation and custom web apps: what they do, what they cost to run and how to get them right.",
+    "Plain-English guides for Canadian business owners on AI chatbots, AI automation, custom web apps and the technology shifts ahead: what they do, what they cost to run and how to get them right.",
   alternates: { canonical: "/insights" },
 };
 
@@ -79,7 +79,9 @@ export default async function InsightsPage() {
                         ? "Chatbots, AI receptionists, agents and automation: where AI genuinely saves time for a small business, and how to keep it accurate, private and under your control."
                         : c === "Web apps"
                           ? "Client portals, dashboards, booking systems and SaaS: when a custom web app makes sense, how to plan one and what it takes to run it well."
-                          : `Guides on ${c.toLowerCase()}.`}
+                          : c === "Future of tech"
+                            ? "AI agents, AI search, robots and the move from websites to web apps to whatever comes next: the shifts changing whole industries, and what to do about them now."
+                            : `Guides on ${c.toLowerCase()}.`}
                     </p>
                   </div>
                 </div>
