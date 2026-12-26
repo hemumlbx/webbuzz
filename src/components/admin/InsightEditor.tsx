@@ -10,7 +10,7 @@ import { Markdown } from "@/components/Markdown";
 import { SERVICES } from "@/lib/site";
 import { Btn, errorText, Field, input, PageTitle } from "./ui";
 
-const CATEGORIES = ["AI for small business", "Web apps"];
+const CATEGORIES = ["AI for small business", "Web apps", "Future of tech"];
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 

@@ -4,7 +4,7 @@ export type StarterInsight = {
   title: string;
   seoTitle: string;
   summary: string;
-  category: "AI for small business" | "Web apps";
+  category: "AI for small business" | "Web apps" | "Future of tech";
   takeaways: string[];
   /** Markdown, starting at ## headings (the page renders the title). */
   body: string;
