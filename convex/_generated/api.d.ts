@@ -13,6 +13,8 @@ import type * as insights from "../insights.js";
 import type * as insightsSeed_aiA from "../insightsSeed/aiA.js";
 import type * as insightsSeed_aiB from "../insightsSeed/aiB.js";
 import type * as insightsSeed_aiC from "../insightsSeed/aiC.js";
+import type * as insightsSeed_futureA from "../insightsSeed/futureA.js";
+import type * as insightsSeed_futureB from "../insightsSeed/futureB.js";
 import type * as insightsSeed_index from "../insightsSeed/index.js";
 import type * as insightsSeed_types from "../insightsSeed/types.js";
 import type * as insightsSeed_webA from "../insightsSeed/webA.js";
@@ -34,6 +36,8 @@ declare const fullApi: ApiFromModules<{
   "insightsSeed/aiA": typeof insightsSeed_aiA;
   "insightsSeed/aiB": typeof insightsSeed_aiB;
   "insightsSeed/aiC": typeof insightsSeed_aiC;
+  "insightsSeed/futureA": typeof insightsSeed_futureA;
+  "insightsSeed/futureB": typeof insightsSeed_futureB;
   "insightsSeed/index": typeof insightsSeed_index;
   "insightsSeed/types": typeof insightsSeed_types;
   "insightsSeed/webA": typeof insightsSeed_webA;
