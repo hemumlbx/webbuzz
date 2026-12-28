@@ -99,6 +99,11 @@ export default function WorkPage() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">{w.category}</p>
                   <h3 className="mt-3 font-display text-xl font-bold text-ink-950">{w.name}</h3>
                   <p className="mt-2 flex-1 leading-relaxed text-ink-600">{w.body}</p>
+                  {w.url && (
+                    <a href={w.url} target="_blank" rel="noopener" className="mt-5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                      Visit {w.name} ↗
+                    </a>
+                  )}
                   {ind && (
                     <Link href={`/work/${ind.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink-700 hover:text-brand-600">
                       <Icon name={ind.icon} className="size-4 text-brand-500" /> {ind.name}

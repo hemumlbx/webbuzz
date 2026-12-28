@@ -243,13 +243,78 @@ export const PROCESS = [
   { step: "05", title: "Grow", body: "Ongoing improvements, SEO and support, measured against the goals we set together." },
 ];
 
-export type WorkItem = { name: string; category: string; body: string; url?: string; industry?: string };
+export type WorkItem = {
+  name: string;
+  category: string;
+  body: string;
+  url?: string;
+  industry?: string;
+  /** Short feature list shown on the industry showcase page */
+  highlights?: string[];
+};
 
 export const WORK: WorkItem[] = [
-  { name: "HotScopes", category: "Web app · Content platform", url: "https://hotscopes.com", body: "A long-running astrology and numerology site rebuilt on Next.js and Convex: thousands of SEO pages, user accounts, personalised reports and Stripe payments, with every legacy URL preserved." },
+  { name: "HotScopes", category: "Web app · Content platform", url: "https://hotscopes.com", body: "An astrology and numerology site that has been online since 2000, rebuilt on Next.js and Convex without losing a single legacy URL. Daily horoscopes, numerology, KP astrology, Vastu and kundali matching sit alongside user accounts, a membership with full reports, one-off paid reports through Stripe and prices shown in 12 currencies." },
+  { name: "KW Pages", category: "Local directory · Kitchener-Waterloo", url: "https://kwpages.com", body: "Kitchener-Waterloo's locally owned business directory, running since 2003. More than 4,000 businesses across 22 categories, plus local events, jobs, deals and news, with self-serve business accounts and paid featured listings for Kitchener, Waterloo, Cambridge and Guelph." },
+  {
+    name: "BricksAbove",
+    industry: "real-estate-property-management",
+    category: "SaaS · Property management",
+    url: "https://bricksabove.com",
+    body: "Property management software for independent landlords in Ontario, priced for someone with a handful of units rather than a corporate portfolio. Rent posts to the ledger automatically every month, maintenance requests travel from tenant to landlord to contractor in one thread, and the Ontario lease and Landlord and Tenant Board notices fill themselves in from data already in the system.",
+    highlights: [
+      "Automatic rent ledger, income statements, rent rolls and tax-ready reports",
+      "Ontario Standard Lease wizard and LTB forms N4, N5, N8, N10, N11 and N12",
+      "Online rental applications with tenant screening",
+      "White-label tenant portal on the landlord's own subdomain",
+      "Maintenance requests and contractor management",
+      "Free browser tools: rent increase, LTB notice period, cap rate, mortgage and more",
+    ],
+  },
+  {
+    name: "SaleByBuilder",
+    industry: "real-estate-property-management",
+    category: "Marketplace · New construction homes",
+    url: "https://salebybuilder.ca",
+    body: "A marketplace where Canadians shop new construction homes straight from the builder. Every community gets its own page with an interactive site plan, live lot prices and model homes, and city guides walk first-time new-build buyers through deposits, Tarion warranty coverage and the pre-delivery inspection.",
+    highlights: [
+      "Community pages for builders in Ontario, Alberta and British Columbia",
+      "Interactive site plans with live lot prices and model homes",
+      "New-build buyer guides for 12 Canadian cities, from Kitchener to Halifax",
+      "Housing market news drawn from CREA, CMHC and Statistics Canada releases",
+    ],
+  },
   { name: "Property Management System", industry: "real-estate-property-management", category: "SaaS · Operations", body: "Tenant workflows, maintenance requests, communication and an operations dashboard for a growing property manager." },
   { name: "AI Lead Qualification Engine", category: "AI automation", body: "Automated triage and instant replies for inbound enquiries, routing hot leads to the sales team in seconds." },
-  { name: "Invoicing & Bookkeeping Platform", industry: "fintech", category: "Web app · Finance", body: "Multi-company invoicing, expenses, reporting and exports, replacing a tangle of spreadsheets." },
+  {
+    name: "LazyBooks",
+    industry: "fintech",
+    category: "SaaS · Invoicing & bookkeeping",
+    url: "https://lazybooks.ca",
+    body: "Invoicing and double-entry bookkeeping for Canadian small businesses, built so an owner can run several companies from one login and hand their accountant a proper set of books at year end. Sales tax is set up per province, so Ontario HST, Quebec GST and QST, and BC GST and PST are handled without workarounds.",
+    highlights: [
+      "Invoices with online payment links, reminders and partial payments",
+      "Expenses with receipts, vendor bills and bank reconciliation",
+      "P&L, balance sheet, cash flow, trial balance, aging and sales tax reports",
+      "Multiple businesses per account, with Owner, Admin, Accountant and Member roles",
+      "Full data export, so customers are never locked in",
+      "12 free calculators, including GST/HST, payroll deductions and salary vs dividend",
+    ],
+  },
+  {
+    name: "Livewill",
+    industry: "fintech",
+    category: "Web app · Online wills & estate planning",
+    url: "https://livewill.ca",
+    body: "An online estate-planning platform where Canadians write a will by answering a guided questionnaire, then preview and download it as a PDF with signing instructions included. It covers every province and territory, and goes beyond the will itself to powers of attorney, living wills and a PIN-protected digital vault for important documents.",
+    highlights: [
+      "Guided questionnaire that saves answers and generates a ready-to-sign PDF",
+      "Wills, powers of attorney, living wills, expat wills and farewell messages",
+      "Province-specific pages for all 13 provinces and territories",
+      "PIN-protected digital vault with sharing on paid plans",
+      "Free planning tools, including a probate fee calculator",
+    ],
+  },
   { name: "Dental Clinic Network", industry: "healthcare", category: "Web platform · Healthcare", body: "One platform powering a network of dental clinics: shared branding and content, location pages for each clinic, appointment requests routed to the right office and local search visibility for every location." },
   { name: "Foot Care Clinic CMS", industry: "healthcare", category: "CMS · Healthcare", body: "A content management system built for foot doctors and chiropody clinics, so practitioners can update services, conditions treated, team profiles and clinic details without a developer." },
   { name: "Dental Micro-Sites", industry: "healthcare", category: "Multi-site · Healthcare", body: "A family of fast, focused micro-sites for dental practices and individual treatments, each built to rank locally and turn visitors into appointment requests, managed from one system." },
