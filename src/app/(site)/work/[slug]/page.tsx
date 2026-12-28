@@ -55,6 +55,22 @@ export default async function IndustryPage({ params }: PageProps<"/work/[slug]">
           },
           breadcrumbSchema([{ name: "Projects", path: "/work" }, { name: ind.name, path: `/work/${ind.slug}` }]),
           faqSchema(ind.faqs),
+          ...(projects.some((w) => w.url)
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "ItemList",
+                  name: `${ind.name} projects by ${SITE.name}`,
+                  itemListElement: projects
+                    .filter((w) => w.url)
+                    .map((w, i) => ({
+                      "@type": "ListItem",
+                      position: i + 1,
+                      item: { "@type": "WebSite", name: w.name, url: w.url, description: w.body, creator: { "@id": ORG_ID } },
+                    })),
+                },
+              ]
+            : []),
         ]}
       />
 
@@ -126,6 +142,16 @@ export default async function IndustryPage({ params }: PageProps<"/work/[slug]">
                   <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">{w.category}</p>
                   <h3 className="mt-3 font-display text-xl font-bold text-ink-950">{w.name}</h3>
                   <p className="mt-2 leading-relaxed text-ink-600">{w.body}</p>
+                  {w.highlights && (
+                    <ul className="mt-5 space-y-2.5">
+                      {w.highlights.map((h) => <Check key={h}>{h}</Check>)}
+                    </ul>
+                  )}
+                  {w.url && (
+                    <a href={w.url} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+                      Visit {w.name} <Icon name="arrow" className="size-4" />
+                    </a>
+                  )}
                 </article>
               ))}
             </div>
