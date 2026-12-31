@@ -20,7 +20,11 @@ npm run dev         # http://localhost:3000
 ## Deploys
 
 Vercel runs `scripts/vercel-build.sh`. In production, when `CONVEX_DEPLOY_KEY` is set,
-it runs `npx convex deploy --cmd "npm run build"` so Convex functions ship with the site.
+it runs `npx convex deploy --cmd "npm run build"` so Convex functions ship with the site,
+then `npx convex run insights:syncCards`, which keeps the `insightCards` summary table (articles
+without their bodies, used by every list read) in line with `insights`. It is safe to run any time
+and writes nothing when already in sync. Preview builds prerender only three articles, because they
+read the production database; the rest render on first visit.
 
 Vercel environment variables (production):
 

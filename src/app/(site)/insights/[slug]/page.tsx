@@ -13,7 +13,10 @@ import { getService, SITE } from "@/lib/site";
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  return (await getInsights()).map((i) => ({ slug: i.slug }));
+  const params = (await getInsights()).map((i) => ({ slug: i.slug }));
+  // Preview builds read the production database, so they prerender only a few
+  // articles; the rest render on first visit. Production prerenders them all.
+  return process.env.VERCEL_ENV === "preview" ? params.slice(0, 3) : params;
 }
 
 export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {

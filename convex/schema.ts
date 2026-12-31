@@ -41,4 +41,23 @@ export default defineSchema({
   })
     .index("by_slug", ["slug"])
     .index("by_status", ["status"]),
+
+  // Small copy of each article without its body, for list reads (/insights,
+  // related articles, sitemap, /admin list). Kept in sync by every mutation
+  // that writes `insights` (see syncCard in insights.ts) and rebuilt by
+  // insights:syncCards after each deploy.
+  insightCards: defineTable({
+    insightId: v.id("insights"),
+    insightCreatedAt: v.number(), // the article's _creationTime, so related order matches
+    slug: v.string(),
+    title: v.string(),
+    summary: v.string(),
+    category: v.string(),
+    service: v.optional(v.string()),
+    minutes: v.number(),
+    status: insightStatus,
+    updatedAt: v.number(),
+  })
+    .index("by_insight", ["insightId"])
+    .index("by_status_category", ["status", "category", "insightCreatedAt"]),
 });
