@@ -50,8 +50,13 @@ function cardFields(d: Doc<"insights">) {
 type CardFields = ReturnType<typeof cardFields>;
 const CARD_KEYS = Object.keys(cardFields({ body: "" } as Doc<"insights">)) as (keyof CardFields)[];
 
-/** Brings one article's card in line with the article. Writes nothing when it already matches. */
-async function syncCard(ctx: MutationCtx, insightId: Id<"insights">) {
+/**
+ * Brings one article's card in line with the article. Writes nothing when it already matches.
+ * Writers skip the insert while the card table is still empty: list reads fall back to
+ * `insights` only when no cards exist, so a lone card written before syncCards runs would
+ * hide every other article. syncCards passes `rebuild` to fill the table.
+ */
+async function syncCard(ctx: MutationCtx, insightId: Id<"insights">, rebuild = false) {
   const doc = await ctx.db.get("insights", insightId);
   const existing = await ctx.db
     .query("insightCards")
@@ -63,6 +68,7 @@ async function syncCard(ctx: MutationCtx, insightId: Id<"insights">) {
   }
   const next = cardFields(doc);
   if (!existing) {
+    if (!rebuild && (await ctx.db.query("insightCards").first()) === null) return;
     await ctx.db.insert("insightCards", next);
   } else if (CARD_KEYS.some((k) => existing[k] !== next[k])) {
     await ctx.db.replace("insightCards", existing._id, next);
@@ -80,7 +86,7 @@ export const syncCards = internalMutation({
     const paginationOpts = { numItems: 100, cursor };
     if (phase === "insights") {
       const page = await ctx.db.query("insights").paginate(paginationOpts);
-      for (const d of page.page) await syncCard(ctx, d._id);
+      for (const d of page.page) await syncCard(ctx, d._id, true);
       if (!page.isDone) await ctx.scheduler.runAfter(0, internal.insights.syncCards, { phase, cursor: page.continueCursor });
       else await ctx.scheduler.runAfter(0, internal.insights.syncCards, { phase: "cards", cursor: null });
       return;
