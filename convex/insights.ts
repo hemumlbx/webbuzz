@@ -1,6 +1,7 @@
 import { ConvexError, v } from "convex/values";
-import type { Doc } from "./_generated/dataModel";
-import { mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
+import type { Doc, Id } from "./_generated/dataModel";
+import { internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
 import { STARTER_INSIGHTS } from "./insightsSeed";
 import { requireAdmin } from "./lib/admin";
 import { faq, insightStatus } from "./schema";
@@ -11,23 +12,99 @@ function minutes(body: string) {
   return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220));
 }
 
-function card(d: Doc<"insights">) {
+function card(d: Doc<"insights"> | Doc<"insightCards">) {
   return {
     slug: d.slug,
     title: d.title,
     summary: d.summary,
     category: d.category,
     service: d.service,
-    minutes: minutes(d.body),
+    minutes: "body" in d ? minutes(d.body) : d.minutes,
     updatedAt: d.updatedAt,
   };
 }
+
+// ---------- Cards ----------
+// List reads use `insightCards` (each article minus its body, a few hundred
+// bytes) instead of `insights` (several KB per article). Reading every article
+// body for each list or related-articles lookup cost ~600 KB per call with the
+// starter content, ~40 MB per site build. Every mutation below that writes
+// `insights` calls syncCard in the same transaction; syncCards rebuilds the
+// whole table idempotently and runs after each deploy.
+
+function cardFields(d: Doc<"insights">) {
+  return {
+    insightId: d._id,
+    insightCreatedAt: d._creationTime,
+    slug: d.slug,
+    title: d.title,
+    summary: d.summary,
+    category: d.category,
+    service: d.service,
+    minutes: minutes(d.body),
+    status: d.status,
+    updatedAt: d.updatedAt,
+  };
+}
+
+type CardFields = ReturnType<typeof cardFields>;
+const CARD_KEYS = Object.keys(cardFields({ body: "" } as Doc<"insights">)) as (keyof CardFields)[];
+
+/** Brings one article's card in line with the article. Writes nothing when it already matches. */
+async function syncCard(ctx: MutationCtx, insightId: Id<"insights">) {
+  const doc = await ctx.db.get("insights", insightId);
+  const existing = await ctx.db
+    .query("insightCards")
+    .withIndex("by_insight", (q) => q.eq("insightId", insightId))
+    .unique();
+  if (!doc) {
+    if (existing) await ctx.db.delete("insightCards", existing._id);
+    return;
+  }
+  const next = cardFields(doc);
+  if (!existing) {
+    await ctx.db.insert("insightCards", next);
+  } else if (CARD_KEYS.some((k) => existing[k] !== next[k])) {
+    await ctx.db.replace("insightCards", existing._id, next);
+  }
+}
+
+/**
+ * Rebuilds `insightCards` from `insights` in batches: adds missing cards, fixes
+ * stale ones, deletes orphans. Safe to run any time; writes only what differs.
+ * Run after each deploy: `npx convex run insights:syncCards`.
+ */
+export const syncCards = internalMutation({
+  args: { phase: v.optional(v.union(v.literal("insights"), v.literal("cards"))), cursor: v.optional(v.union(v.string(), v.null())) },
+  handler: async (ctx, { phase = "insights", cursor = null }) => {
+    const paginationOpts = { numItems: 100, cursor };
+    if (phase === "insights") {
+      const page = await ctx.db.query("insights").paginate(paginationOpts);
+      for (const d of page.page) await syncCard(ctx, d._id);
+      if (!page.isDone) await ctx.scheduler.runAfter(0, internal.insights.syncCards, { phase, cursor: page.continueCursor });
+      else await ctx.scheduler.runAfter(0, internal.insights.syncCards, { phase: "cards", cursor: null });
+      return;
+    }
+    const page = await ctx.db.query("insightCards").paginate(paginationOpts);
+    for (const c of page.page) {
+      if ((await ctx.db.get("insights", c.insightId)) === null) await ctx.db.delete("insightCards", c._id);
+    }
+    if (!page.isDone) await ctx.scheduler.runAfter(0, internal.insights.syncCards, { phase, cursor: page.continueCursor });
+  },
+});
 
 /** Every published article, without bodies, for /insights and the sitemap. */
 export const listPublished = query({
   args: {},
   handler: async (ctx) => {
-    const rows = await ctx.db.query("insights").withIndex("by_status", (q) => q.eq("status", "published")).take(1000);
+    let rows: (Doc<"insights"> | Doc<"insightCards">)[] = await ctx.db
+      .query("insightCards")
+      .withIndex("by_status_category", (q) => q.eq("status", "published"))
+      .take(1000);
+    // Until syncCards has run on a fresh deploy, read the articles themselves.
+    if (rows.length === 0) {
+      rows = await ctx.db.query("insights").withIndex("by_status", (q) => q.eq("status", "published")).take(1000);
+    }
     return rows.map(card).sort((a, b) => a.title.localeCompare(b.title));
   },
 });
@@ -38,7 +115,15 @@ export const getPublished = query({
   handler: async (ctx, { slug }) => {
     const doc = await ctx.db.query("insights").withIndex("by_slug", (q) => q.eq("slug", slug)).unique();
     if (!doc || doc.status !== "published") return null;
-    const siblings = await ctx.db.query("insights").withIndex("by_status", (q) => q.eq("status", "published")).take(1000);
+    let siblings: (Doc<"insights"> | Doc<"insightCards">)[] = await ctx.db
+      .query("insightCards")
+      .withIndex("by_status_category", (q) => q.eq("status", "published").eq("category", doc.category))
+      .take(1000);
+    // A synced card table always holds this article's own card; until syncCards
+    // has run on a fresh deploy, read the articles themselves.
+    if (!siblings.some((s) => s.slug === slug)) {
+      siblings = await ctx.db.query("insights").withIndex("by_status", (q) => q.eq("status", "published")).take(1000);
+    }
     const related = siblings
       .filter((s) => s.slug !== slug && s.category === doc.category)
       .sort((a, b) => Number(b.service === doc.service) - Number(a.service === doc.service))
@@ -54,9 +139,12 @@ export const adminList = query({
   args: {},
   handler: async (ctx) => {
     await requireAdmin(ctx);
-    const rows = await ctx.db.query("insights").take(2000);
+    const cards = await ctx.db.query("insightCards").take(2000);
+    const rows =
+      cards.length > 0
+        ? cards.map((c) => ({ _id: c.insightId, status: c.status, ...card(c) }))
+        : (await ctx.db.query("insights").take(2000)).map((d) => ({ _id: d._id, status: d.status, ...card(d) }));
     return rows
-      .map((d) => ({ _id: d._id, status: d.status, ...card(d) }))
       .sort((a, b) => b.updatedAt - a.updatedAt);
   },
 });
@@ -109,9 +197,12 @@ export const save = mutation({
     };
     if (id) {
       await ctx.db.replace("insights", id, doc);
+      await syncCard(ctx, id);
       return id;
     }
-    return await ctx.db.insert("insights", doc);
+    const newId = await ctx.db.insert("insights", doc);
+    await syncCard(ctx, newId);
+    return newId;
   },
 });
 
@@ -120,6 +211,7 @@ export const setStatus = mutation({
   handler: async (ctx, { id, status }) => {
     await requireAdmin(ctx);
     await ctx.db.patch("insights", id, { status, updatedAt: Date.now() });
+    await syncCard(ctx, id);
   },
 });
 
@@ -128,6 +220,7 @@ export const remove = mutation({
   handler: async (ctx, { id }) => {
     await requireAdmin(ctx);
     await ctx.db.delete("insights", id);
+    await syncCard(ctx, id);
   },
 });
 
@@ -154,7 +247,8 @@ export const importStarter = mutation({
     for (const s of STARTER_INSIGHTS) {
       const found = await ctx.db.query("insights").withIndex("by_slug", (q) => q.eq("slug", s.slug)).unique();
       if (found) continue;
-      await ctx.db.insert("insights", { ...s, status: "published", updatedAt: Date.now() });
+      const id = await ctx.db.insert("insights", { ...s, status: "published", updatedAt: Date.now() });
+      await syncCard(ctx, id);
       added++;
     }
     return added;
